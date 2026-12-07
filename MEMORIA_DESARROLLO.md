@@ -1,5 +1,20 @@
 # Continuidad — correo unificado
 
+## Resend — 2026-12-07
+
+- ORGMDNS usa `acceso@orgm.com.do`, `smtp.resend.com:587` con STARTTLS y
+  `SMTP_USER=resend`. La clave existente de ORGM Code se cargó desde SOPS al
+  `.env` privado del servicio. ORGM Server publica en la cola compartida.
+- Imagen activa `orgmdns:resend-3110d17`. El stack NixOS fija la misma imagen
+  desde `f55ff47a`. El drop-in `50-resend.conf` aplica el Compose de
+  `/etc/orgm/orgmdns-resend.yaml` al servicio actual sin reconstruir el host.
+- `go test ./...`, `go vet ./...`, build de la imagen y autenticación SMTP
+  correctos. Backup privado del entorno y de PostgreSQL con SHA256 y
+  restauración aislada en `~/backups/orgm-notifications/resend.4k8Acz0t/`.
+- Resend aceptó el resumen de arranque a las 21:17:39 UTC. La cola quedó vacía.
+- En la próxima activación normal de NixOS, comprobar que la unidad generada
+  seleccione `orgmdns:resend-3110d17` y retirar entonces el drop-in local.
+
 ## Producción activada — 2026-11-21
 
 - Activos `orgmdns:correo-9ace318` y `orgmserver:correo-8a48c06`.

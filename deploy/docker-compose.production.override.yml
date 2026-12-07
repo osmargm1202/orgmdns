@@ -1,6 +1,6 @@
 services:
   orgmdns:
-    image: orgmdns:correo-9ace318
+    image: orgmdns:resend-3110d17
     pull_policy: never
     environment:
       NOTIFICATION_DIR: /notifications
