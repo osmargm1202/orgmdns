@@ -47,6 +47,7 @@ Aplicación en Go que detecta automáticamente cambios en la IP pública del ser
 | `EMAIL_PASSWORD` | Contraseña de aplicación o contraseña SMTP | Sí | `abcd efgh ijkl mnop` |
 | `SMTP_HOST` | Servidor SMTP | No | `smtp.gmail.com` (default) |
 | `SMTP_PORT` | Puerto SMTP | No | `587` (default) |
+| `SMTP_USER` | Usuario SMTP | No | Si se omite, usa `EMAIL_FROM` |
 | `SLEEP_TIME` | Minutos entre verificaciones | No | `10` (default: 10) |
 | `RECORD_NAMES` | Registros DNS a vigilar (separados por coma) | Sí | `"orgmcr.or-gm.com,drone.or-gm.com"` |
 | `DEBUG` | Activar logs de depuración | No | `true` o `false` (default: `false`) |
@@ -300,7 +301,8 @@ La instalación y reversión revisables están en [UNIFICACION_CORREOS.md](UNIFI
 **Configuración SMTP**:
 - Host: Configurable con `SMTP_HOST` (default: `smtp.gmail.com`)
 - Puerto: Configurable con `SMTP_PORT` (default: `587` para STARTTLS)
-- Autenticación: Usuario `EMAIL_FROM` + `EMAIL_PASSWORD`
+- Autenticación: `SMTP_USER` (o `EMAIL_FROM` si se omite) y `EMAIL_PASSWORD`.
+- Resend: `SMTP_HOST=smtp.resend.com`, `SMTP_PORT=587`, `SMTP_USER=resend`, `EMAIL_FROM` en un dominio verificado y la clave API como `EMAIL_PASSWORD`.
 - Soporta cualquier proveedor SMTP (Gmail, Outlook, SendGrid, etc.)
 
 ## Troubleshooting

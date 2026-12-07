@@ -22,11 +22,14 @@ type Event struct {
 }
 
 type EmailNotifier struct {
-	from, to, password, smtpHost, smtpPort string
+	from, to, username, password, smtpHost, smtpPort string
 }
 
-func NewEmailNotifier(from, to, password, smtpHost, smtpPort string) *EmailNotifier {
-	return &EmailNotifier{from, to, password, smtpHost, smtpPort}
+func NewEmailNotifier(from, to, username, password, smtpHost, smtpPort string) *EmailNotifier {
+	if username == "" {
+		username = from
+	}
+	return &EmailNotifier{from: from, to: to, username: username, password: password, smtpHost: smtpHost, smtpPort: smtpPort}
 }
 
 var summaryTemplate = template.Must(template.New("summary").Parse(`<!doctype html>
@@ -93,7 +96,7 @@ func (e *EmailNotifier) SendSummary(events []Event) error {
 	if err != nil {
 		return err
 	}
-	auth := smtp.PlainAuth("", e.from, e.password, e.smtpHost)
+	auth := smtp.PlainAuth("", e.username, e.password, e.smtpHost)
 	if err := smtp.SendMail(e.smtpHost+":"+e.smtpPort, auth, e.from, []string{e.to}, msg); err != nil {
 		return fmt.Errorf("error enviando resumen: %w", err)
 	}

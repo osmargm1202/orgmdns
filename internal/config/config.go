@@ -24,6 +24,7 @@ type Config struct {
 	EmailPassword string
 	SMTPHost      string
 	SMTPPort      string
+	SMTPUser      string
 
 	// App
 	SleepTime   int // minutos
@@ -96,6 +97,7 @@ func Load() (*Config, error) {
 	if cfg.SMTPPort == "" {
 		cfg.SMTPPort = "587" // default STARTTLS
 	}
+	cfg.SMTPUser = os.Getenv("SMTP_USER")
 
 	// App
 	sleepTimeStr := os.Getenv("SLEEP_TIME")

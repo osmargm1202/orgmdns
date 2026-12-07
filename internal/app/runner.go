@@ -36,7 +36,7 @@ func NewRunner(cfg *config.Config, log *logger.Logger) *Runner {
 	return &Runner{
 		config: cfg, logger: log,
 		cf:            cloudflare.NewClient(cfg.AccountID, cfg.APIKey, cfg.ZoneID, cfg.APIEmail),
-		notifier:      notify.NewEmailNotifier(cfg.EmailFrom, cfg.EmailTo, cfg.EmailPassword, cfg.SMTPHost, cfg.SMTPPort),
+		notifier:      notify.NewEmailNotifier(cfg.EmailFrom, cfg.EmailTo, cfg.SMTPUser, cfg.EmailPassword, cfg.SMTPHost, cfg.SMTPPort),
 		checkInternet: ip.CheckInternetConnection, publicIP: ip.GetPublicIP,
 	}
 }
