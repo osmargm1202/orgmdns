@@ -1,5 +1,21 @@
 # Continuidad — correo unificado
 
+## Configuración SMTP compartida — 2026-12-08
+
+- Los dos stacks de NixOS cargan `/home/osmarg/services/notifications/resend.env`
+  (modo `0600`). La clave se obtiene de `secrets/shared/resend.yaml`, la misma
+  fuente cifrada que usa `app-login`. `SMTP_PASSWORD` y `EMAIL_PASSWORD` se
+  resuelven a la misma clave. Los `.env` individuales guardan las opciones de
+  cada servicio y del destinatario.
+- El stack versionado está en NixOS `a56c4760`. Los drop-ins locales de ambos
+  stacks apuntan a los Compose de `/etc/orgm/` hasta la próxima activación normal
+  de NixOS. Retirarlos cuando las unidades generadas lean el archivo compartido.
+- Compose aislado y variables efectivas de ambos contenedores comprobados sin
+  mostrar la clave. Backup de configuración y PostgreSQL con checksums y
+  restauración aislada en `~/backups/orgm-notifications/shared-resend.xl6S0cQT/`.
+- Resend aceptó un resumen con los dos eventos de arranque a las 04:33:37 UTC.
+  La cola quedó vacía.
+
 ## Resend — 2026-12-07
 
 - ORGMDNS usa `acceso@orgm.com.do`, `smtp.resend.com:587` con STARTTLS y
